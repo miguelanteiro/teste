@@ -1,0 +1,665 @@
+/* =========================================================
+   PALETA E VARIÁVEIS
+   Para mudar o visual do site inteiro, edite os valores aqui.
+   ========================================================= */
+:root {
+  --papel: #f1f4f8;
+  --branco: #ffffff;
+  --tinta: #0f1a2e;
+  --suave: #566176;
+  --neblina: #d9e0eb;
+  --cobalto: #2340e8;
+  --cobalto-escuro: #1a31b8;
+  --erro: #b42318;
+
+  --fonte-titulo: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --fonte-texto: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+
+  --altura-topo: 68px;
+  --largura-max: 1120px;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--altura-topo);
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalto);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.secao {
+  padding: 96px 0;
+}
+
+.secao h2 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.secao-intro {
+  margin-top: 16px;
+  max-width: 52ch;
+  color: var(--suave);
+}
+
+/* =========================================================
+   BOTÕES
+   ========================================================= */
+.botao {
+  display: inline-block;
+  padding: 14px 26px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: 600 1rem/1 var(--fonte-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.botao-principal {
+  background: var(--cobalto);
+  color: var(--branco);
+}
+
+.botao-principal:hover {
+  background: var(--cobalto-escuro);
+}
+
+.botao-secundario {
+  border-color: var(--tinta);
+  color: var(--tinta);
+}
+
+.botao-secundario:hover {
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+/* =========================================================
+   NAV BAR
+   ========================================================= */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--altura-topo);
+  background: rgba(241, 244, 248, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--neblina);
+}
+
+.topo-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.marca {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 8px;
+}
+
+.menu-link {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-link:hover {
+  background: var(--neblina);
+}
+
+.menu-link.ativo {
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+/* Botão do menu (aparece só em telas pequenas) */
+.menu-botao {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-botao-barra {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--tinta);
+  transition: transform 0.25s, opacity 0.2s;
+}
+
+.menu-botao[aria-expanded="true"] .menu-botao-barra:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-botao[aria-expanded="true"] .menu-botao-barra:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-botao[aria-expanded="true"] .menu-botao-barra:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================================
+   INÍCIO
+   ========================================================= */
+.inicio {
+  padding-top: 72px;
+}
+
+.inicio-grade {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.inicio-texto h1 {
+  font-size: clamp(2.3rem, 5.6vw, 4.25rem);
+}
+
+.inicio-resumo {
+  margin-top: 24px;
+  max-width: 50ch;
+  font-size: 1.15rem;
+  color: var(--suave);
+}
+
+.inicio-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+/* Foto em formato de arco, com contorno deslocado atrás */
+.foto-moldura {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.foto-moldura::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(18px, 18px);
+  border: 2px solid var(--cobalto);
+  border-radius: 999px 999px 28px 28px;
+}
+
+.foto-arco {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 999px 999px 28px 28px;
+  background: var(--neblina);
+}
+
+.foto-arco img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================================
+   ESPAÇO DE IMAGEM VAZIO
+   Quando o arquivo ainda não existe, o JS adiciona a classe
+   .sem-imagem e o espaço mostra o nome do arquivo esperado.
+   ========================================================= */
+.sem-imagem img {
+  display: none;
+}
+
+.sem-imagem::after {
+  content: "Adicione a imagem: " attr(data-arquivo);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--suave);
+}
+
+/* =========================================================
+   PROJETOS
+   ========================================================= */
+.projetos {
+  background: var(--branco);
+}
+
+.projetos-grade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px;
+  margin-top: 56px;
+}
+
+.projeto h3 {
+  margin-top: 24px;
+  font-size: 1.5rem;
+}
+
+.projeto p {
+  margin-top: 8px;
+  max-width: 44ch;
+  color: var(--suave);
+}
+
+.projeto-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-weight: 600;
+  color: var(--cobalto);
+  text-underline-offset: 4px;
+}
+
+.projeto-link:hover {
+  color: var(--cobalto-escuro);
+}
+
+/* Miniatura no formato de janela de navegador */
+.janela {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--neblina);
+  border-radius: 14px;
+  background: var(--papel);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.janela:hover {
+  border-color: var(--cobalto);
+}
+
+.janela-barra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--neblina);
+  background: var(--branco);
+}
+
+.janela-ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--neblina);
+}
+
+.janela-endereco {
+  flex: 1;
+  min-width: 0;
+  margin-left: 10px;
+  padding: 3px 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--papel);
+  font-size: 0.8rem;
+  color: var(--suave);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.janela-tela {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--neblina);
+}
+
+.janela-tela img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s ease;
+}
+
+.janela:hover .janela-tela img {
+  transform: scale(1.04);
+}
+
+/* =========================================================
+   CONTATO
+   ========================================================= */
+.contato-grade {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.formulario {
+  padding: 32px;
+  border: 1px solid var(--neblina);
+  border-radius: 20px;
+  background: var(--branco);
+}
+
+.campo {
+  margin-bottom: 20px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.campo input,
+.campo textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--neblina);
+  border-radius: 10px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: #8591a5;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--cobalto);
+  background: var(--branco);
+}
+
+.campo input[aria-invalid="true"],
+.campo textarea[aria-invalid="true"] {
+  border-color: var(--erro);
+}
+
+.campo-erro {
+  min-height: 0;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--erro);
+}
+
+.campo-erro:empty {
+  display: none;
+}
+
+.formulario .botao {
+  width: 100%;
+}
+
+.formulario-status {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: var(--suave);
+}
+
+.formulario-status:empty {
+  display: none;
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.rodape {
+  padding: 56px 0 32px;
+  background: var(--tinta);
+  color: #c6cfdd;
+}
+
+.rodape-conteudo {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 24px 64px;
+  align-items: start;
+}
+
+.rodape-marca {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--branco);
+}
+
+.rodape-links {
+  display: grid;
+  gap: 8px;
+}
+
+.rodape-links a {
+  text-underline-offset: 4px;
+}
+
+.rodape-links a:hover {
+  color: var(--branco);
+}
+
+.rodape .container :focus-visible {
+  outline-color: var(--branco);
+}
+
+.rodape-direitos {
+  grid-column: 1 / -1;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   TABLET (até 900px)
+   ========================================================= */
+@media (max-width: 900px) {
+  .secao {
+    padding: 72px 0;
+  }
+
+  .inicio {
+    padding-top: 48px;
+  }
+
+  .inicio-grade {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .foto-moldura {
+    max-width: 340px;
+    justify-self: start;
+  }
+
+  .projetos-grade {
+    gap: 28px;
+  }
+
+  .contato-grade {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .rodape-conteudo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rodape-marca {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================================
+   CELULAR (até 680px)
+   ========================================================= */
+@media (max-width: 680px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .container,
+  .topo-conteudo {
+    padding: 0 20px;
+  }
+
+  .secao {
+    padding: 56px 0;
+  }
+
+  /* Menu vira painel que abre embaixo da barra */
+  .menu-botao {
+    display: flex;
+  }
+
+  .menu {
+    position: absolute;
+    top: var(--altura-topo);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 20px 20px;
+    border-bottom: 1px solid var(--neblina);
+    background: var(--papel);
+  }
+
+  .menu.aberto {
+    display: flex;
+  }
+
+  .menu-link {
+    padding: 14px 16px;
+  }
+
+  .inicio-acoes .botao {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .foto-moldura {
+    max-width: 280px;
+    margin-right: 18px;
+  }
+
+  .projetos-grade {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-top: 40px;
+  }
+
+  .formulario {
+    padding: 22px;
+  }
+
+  .rodape-conteudo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
